@@ -143,6 +143,8 @@ for p in POSTS:
     s=head(p['seo_title']+' | '+AUTHOR,p['description'],p['url'],prefix,graph,True)
     if p.get('share_actions'):
         s=s.replace('</head>',f'<link rel="stylesheet" href="{prefix}article-actions.css"><script src="{prefix}article-actions.js" defer></script>\n</head>')
+    if p.get('x_embeds'):
+        s=s.replace('</head>',f'<link rel="stylesheet" href="{prefix}article-embeds.css"><script src="{prefix}article-embeds.js" defer></script>\n</head>')
     s=s.replace('  <meta property="og:type" content="article">',f'  <meta property="og:type" content="article">\n  <meta property="article:published_time" content="{p["date_published"]}">\n  <meta property="article:modified_time" content="{p["date_modified"]}">')
     s+='<div class="article-progress" aria-hidden="true"></div>'+header(prefix)
     s+=f'''<main id="main-content"><nav class="article-breadcrumb mono" aria-label="Breadcrumb"><a href="{prefix}blog">The blog</a><span aria-hidden="true">/</span><span>{E(p['category'])}</span></nav>

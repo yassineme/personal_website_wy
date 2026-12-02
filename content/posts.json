@@ -1,5 +1,72 @@
 [
   {
+    "slug": "openai-dots-europe-explained",
+    "url": "blog/openai-dots-europe-explained",
+    "title": "Dots have arrived in Europe. What can they do for you?",
+    "seo_title": "OpenAI Dots in Europe: Uses, Limits, Credits and Setup",
+    "description": "OpenAI dots explained: Europe rollout, ELI5, leaders’ posts, practical uses, usage limits, credits and support setting up your personal or business dot.",
+    "excerpt": "What dots are, how to use them, what OpenAI leaders said, and how to start with clear permissions and a realistic usage budget.",
+    "category": "Strategy",
+    "research_checked": "2026-12-02",
+    "date_published": "2026-12-02",
+    "date_modified": "2026-12-02",
+    "body": "openai-dots-europe-explained.html",
+    "number": "08",
+    "featured": true,
+    "share_actions": true,
+    "takeaway": "Choose a useful first responsibility for your dot, understand the limits and credits, and set clear boundaries before connecting your tools.",
+    "cta_title": "Give your dot a useful first job.",
+    "cta_text": "I help individuals and businesses set up dots, choose workflows, connect tools and define approval and usage boundaries. Book a 15-minute call to discuss your setup.",
+    "cta_subject": "Discuss my dot setup",
+    "toc": [
+      [
+        "tldr",
+        "TL;DR"
+      ],
+      [
+        "eli5",
+        "ELI5"
+      ],
+      [
+        "what-are-dots",
+        "What are dots?"
+      ],
+      [
+        "europe-rollout",
+        "The Europe rollout"
+      ],
+      [
+        "leaders",
+        "Leaders on X"
+      ],
+      [
+        "uses",
+        "Practical uses"
+      ],
+      [
+        "scenario",
+        "A real-world scenario"
+      ],
+      [
+        "limits",
+        "Limits and credits"
+      ],
+      [
+        "setup",
+        "Getting started"
+      ],
+      [
+        "support",
+        "Setup support"
+      ],
+      [
+        "sources",
+        "Sources and scope"
+      ]
+    ],
+    "x_embeds": true
+  },
+  {
     "slug": "customer-data-breaches-ai-fraud-europe",
     "url": "blog/customer-data-breaches-ai-fraud-europe",
     "title": "Another breach email. Another lifetime of risk.",
@@ -12,7 +79,7 @@
     "date_modified": "2026-11-25",
     "body": "customer-data-breaches-ai-fraud-europe.html",
     "number": "07",
-    "featured": true,
+    "featured": false,
     "share_actions": true,
     "takeaway": "Understand what breach statistics measure, how stolen data enables fraud, and which steps can reduce your exposure.",
     "cta_title": "Make data protection part of your AI decisions.",
