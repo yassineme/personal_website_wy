@@ -22,6 +22,7 @@
     "test:scroll": "node --test tests/site-motion.test.cjs tests/site-ui.test.cjs tests/journal-scroll.test.cjs tests/household-motion.test.cjs",
     "preview:events": "node scripts/preview-events.cjs",
     "test:events": "node --test tests/owner-events.test.cjs",
+    "preview:december": "node scripts/preview-december.cjs",
     "preview:household": "node scripts/preview-household.cjs",
     "setup:household": "node scripts/setup-household.cjs",
     "connect:household": "node scripts/connect-household-google.cjs",

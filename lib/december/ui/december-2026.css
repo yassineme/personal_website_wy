@@ -1,0 +1,108 @@
+body { width:min(89.6%,1320px); margin:auto; font-variant-numeric:tabular-nums }
+@media(pointer:fine) { html { overscroll-behavior:none } }
+.skip:not(:focus) { position:absolute; clip-path:inset(50%) }
+header, footer { padding:24px 0; color:var(--muted) }
+header { border-bottom:1px solid var(--line) }
+header img { display:block; object-fit:contain }
+header a:hover { opacity:.8 }
+.overview, #plan { display:grid; grid-template-columns: 1fr 1.25fr; align-items:center; gap:5%; padding:clamp(38px,7vh,84px) 0 }
+.overview { grid-template-columns:1.2fr 1fr }
+p, figure { margin:0 }
+.eyebrow { margin-bottom:14px }
+h1, h2 { text-wrap:balance }
+h1 b { font-weight:inherit }
+#caption, #progress { margin-top:12px; color:var(--muted); font-size:14px; line-height:1.5 }
+#workdays { margin-top:6px; font-size:14px; line-height:1.5; color:var(--muted) }
+#work-count { color:var(--ink); font-weight:600 }
+#year { display:grid; grid-template-columns:repeat(73,1fr); gap:3px; direction:ltr }
+#year i { aspect-ratio:1; border-radius:50%; background:var(--ink) }
+#year .past { background:var(--line) }
+figcaption, footer { display:flex; justify-content:space-between; gap:14px; color:var(--muted) }
+figcaption { margin-top:14px }
+#dates { display:grid; grid-template-columns:repeat(15,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line) }
+button, input, label, a { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+button { position:relative; background:none; color:inherit; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0; padding:20px 0 25px; cursor:pointer; font-size:clamp(21px,2.25vw,34px); letter-spacing:-.04em }
+button .mono { display:block; color:var(--muted); margin-bottom:6px }
+button.past .mono { text-decoration:line-through }
+#dates, #preview { --tone:#8ed9aa }
+#dates .special, #preview.special { --tone:#f1bf73 }
+#dates button { color:var(--tone); background:color-mix(in srgb,var(--tone) 8%,var(--paper)) }
+#dates button .mono { color:inherit }
+#dates button:is(:hover,:focus-visible) { background:color-mix(in srgb,var(--tone) 21%,var(--paper)); box-shadow:inset 0 -2px var(--tone) }
+#dates button[aria-pressed=true] { color:var(--paper); background:var(--tone) }
+#dates button.past:not([aria-pressed=true]) { color:color-mix(in srgb,var(--tone) 70%,var(--paper)) }
+#preview { display:grid; grid-template-columns: minmax(190px,1fr) 3fr auto; align-items:center; gap:24px; padding:21px 0; border-bottom:1px solid var(--line); font-size:14px; line-height:1.55 }
+#preview .mono, #tip { color:var(--muted) }
+#occasion { font-size:22px; color:var(--tone); margin-top:3px; line-height:1.2; letter-spacing:-.025em }
+#preview-progress { min-width:118px; text-align:right }
+.day-tag { display:block; min-height:14px; margin-top:4px; font-size:11px; line-height:14px; letter-spacing:0 }
+button[aria-current] .mono { color:inherit; text-decoration:underline; text-underline-offset:3px }
+button:focus-visible { z-index:1; outline-offset:2px }
+button small { position:absolute; bottom:6px; left:0; right:0; font:12px/1 Arial }
+#plan { align-items:start; scroll-margin-top:12px }
+h2 { font-size:clamp(26px,3vw,42px); margin:0; font-weight:500; letter-spacing:-.045em }
+#tasks { min-width:0 }
+.task { display:flex; align-items:center; border-bottom:1px solid var(--line) }
+.task:focus-within { border-color:var(--ink) }
+.task label { display:grid; place-items:center start; cursor:pointer; width:44px; height:56px }
+.overall { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:24px }
+.overall label { color:var(--muted) }
+#overall-count { font-size:14px; font-variant-numeric:tabular-nums }
+#overall-bar { appearance:none; width:100%; height:6px; border:0; background:var(--line); color:var(--ink) }
+#overall-bar::-webkit-progress-bar { background:var(--line) }
+#overall-bar::-webkit-progress-value { background:var(--ink) }
+#overall-bar::-moz-progress-bar { background:var(--ink) }
+input { margin:0; accent-color:var(--ink); cursor:inherit }
+input:focus-visible { outline:1px solid var(--ink); outline-offset:3px }
+input[type=checkbox] { width:18px; height:18px }
+label:hover input { outline:1px solid var(--muted); outline-offset:3px }
+input[type=text] { flex:1; min-width:0; padding:12px 4px; background:none; color:inherit; border:0; font-size:16px; cursor:text }
+input::placeholder { color:var(--muted) }
+label:has(:checked) + input { color:var(--muted); text-decoration:line-through }
+footer { border-top:1px solid var(--line); font-size:12px }
+footer span:last-child { white-space:nowrap }
+@media(max-width:1100px) {
+  #dates { grid-template-columns:repeat(5,1fr) }
+  button { padding:10px 0 17px }
+  button .mono { margin-bottom:2px }
+  button small { bottom:3px }
+}
+@media(max-width:700px) {
+  header, footer { padding:16px 0 }
+  header img { width:34px; height:27px }
+  .overview, #plan { grid-template-columns:1fr; gap:22px; padding:28px 0 }
+  #year { gap:2px }
+  figcaption { margin-top:8px }
+  .eyebrow { margin-bottom:7px }
+  #caption, #progress { margin-top:6px }
+  #plan { gap:12px }
+}
+@media(max-width:900px) {
+  #preview { grid-template-columns:1fr auto; gap:10px; padding:17px 0 }
+  #preview div:nth-child(2) { grid-column:1/-1 }
+  #preview-progress { grid-area:1/2; min-width:0; align-self:start }
+}
+
+#storage { color:var(--muted); font-size:13px; margin-bottom:14px }
+footer a:hover { color:var(--ink) }
+#plan { display:block; padding-block:32px }
+#plan[hidden] { display:none }
+.plan-link { text-align:right }
+#jump, #add-todo { display:inline-block; font-size:14px; letter-spacing:0; color:var(--ink); padding:10px 0; text-underline-offset:4px }
+#jump:hover, #add-todo:hover { text-decoration:underline; text-decoration-thickness:2px }
+#add-todo { border:0; min-height:44px; margin-top:6px }
+#add-todo[hidden] { display:none }
+.plan-head,.list-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px }
+#storage, #progress, #todo-count, #loading { margin:0; color:var(--muted); font-size:13px }
+.lists { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; margin-top:26px }
+.list-head { padding-bottom:12px; border-bottom:1px solid var(--line) }
+h3 { margin:0; font-size:19px; font-weight:500; letter-spacing:-.025em; text-wrap:balance }
+@media(max-width:900px) {
+  .plan-link { grid-area:1/2; align-self:start }
+  #preview-progress { min-width:0 }
+}
+@media(max-width:700px) {
+  .lists { grid-template-columns:minmax(0,1fr); gap:26px }
+  .plan-head { flex-direction:column }
+  #plan { padding-block:24px }
+}

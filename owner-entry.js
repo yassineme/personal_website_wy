@@ -34,6 +34,15 @@
   button.className = 'mono';
   button.hidden = true;
   document.querySelector('.header-right')?.append(button);
+  const planner = document.createElement('a');
+  planner.href = 'http://127.0.0.1:8792/december-2026';
+  planner.rel = 'noreferrer';
+  planner.className = 'mono planner-entry';
+  planner.textContent = 'Daily Planner ↗';
+  planner.hidden = true;
+  planner.setAttribute('data-no-transition', '');
+  planner.setAttribute('aria-keyshortcuts', 'Alt+Shift+L');
+  document.querySelector('.header-right')?.append(planner);
   let taps = [];
   brand.addEventListener('click', event => {
     event.preventDefault();
@@ -41,7 +50,11 @@
     const now = Date.now();
     taps = taps.filter(time => now - time < 3000);
     taps.push(now);
-    if (taps.length >= 5) { button.hidden = false; button.focus(); taps = []; }
+    if (taps.length >= 5) {
+      button.hidden = planner.hidden = false;
+      button.focus();
+      taps = [];
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat || event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
@@ -51,6 +64,13 @@
     if (event.altKey && event.shiftKey && event.code === 'KeyE') {
       event.preventDefault(); button.hidden = !button.hidden;
       if (!button.hidden) button.focus();
+    }
+    if (event.altKey && event.shiftKey && !event.ctrlKey && !event.metaKey && event.code === 'KeyL') {
+      event.preventDefault(); cancelHold(); planner.click(); return;
+    }
+    if (event.key === 'Escape' && (!button.hidden || !planner.hidden)) {
+      button.hidden = planner.hidden = true;
+      brand.focus();
     }
   });
 })();

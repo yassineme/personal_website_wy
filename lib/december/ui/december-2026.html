@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-typography="instrument-newsreader">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>December 2026 · Annual leave</title>
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <link rel="preload" href="/assets/fonts/instrument-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/profile.css">
+  <link rel="stylesheet" href="/typography-fonts.css">
+  <link rel="stylesheet" href="/typography-proposals.css">
+  <link rel="stylesheet" href="/december-2026.css">
+  <script defer src="/december-2026.js"></script>
+</head>
+<body>
+  <a class="skip" href="#plan">Skip to daily plan</a>
+  <header class="masthead">
+    <a href="/" aria-label="December planner home"><img src="/assets/brand/logo-ivory.png" width="42" height="36" alt=""></a>
+    <time class="mono" id="now"></time>
+  </header>
+  <main>
+    <div class="overview">
+      <div>
+        <p class="eyebrow mono">Annual leave · December 2026</p>
+        <h1><b id="count"></b> <em class="serif" id="unit"></em></h1>
+        <p id="caption"></p>
+        <p id="workdays" aria-live="polite"><strong id="work-count"></strong><span id="work-total"></span></p>
+      </div>
+      <figure>
+        <div id="year" aria-hidden="true"></div>
+        <figcaption class="mono"><span>2026</span><span id="elapsed"></span></figcaption>
+      </figure>
+    </div>
+    <p id="loading" role="status">Loading your plan from Google Sheets…</p>
+    <div class="overall">
+      <label class="mono" for="overall-bar">Overall priorities</label>
+      <span id="overall-count" role="status"></span>
+      <progress id="overall-bar" value="0" max="1"></progress>
+    </div>
+    <nav id="dates" aria-label="Choose a day in December"></nav>
+    <aside id="preview" aria-label="Day overview">
+      <div>
+        <p class="mono" id="preview-date"></p>
+        <h2 id="occasion"></h2>
+      </div>
+      <div>
+        <p id="details"></p>
+        <p id="tip"></p>
+      </div>
+      <div class="plan-link"><p class="mono" id="preview-progress"></p><a href="#plan" id="jump">Plan this day ↓</a></div>
+    </aside>
+    <section id="plan" tabindex="-1" hidden>
+      <div class="plan-head">
+        <h2 id="selected" aria-live="polite"></h2>
+        <span id="storage" role="status"></span>
+      </div>
+      <div class="lists">
+        <section>
+          <div class="list-head"><h3>Top 3 priorities</h3><span id="progress" aria-live="polite"></span></div>
+          <div id="tasks"></div>
+        </section>
+        <section>
+          <div class="list-head"><h3>To-do list</h3><span id="todo-count" aria-live="polite"></span></div>
+          <div id="todos"></div>
+          <button type="button" id="add-todo">+ Add to-do</button>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer><a href="/december-2026">Refresh from Google Sheets</a><span>Berlin time</span></footer>
+  <noscript>Enable JavaScript to see the countdown and plan your days.</noscript>
+</body>
+</html>

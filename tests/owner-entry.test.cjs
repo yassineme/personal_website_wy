@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../owner-entry.js'),'utf8');
-function setup(){
+function setup({hostname='www.wyassine.com'}={}){
  let time=0,next=0;const timers=new Map(),navigations=[];
  class Node{
   constructor(){this.handlers=new Map();this.attrs={};this.children=[];}
@@ -14,6 +14,7 @@ function setup(){
   closest(){return this.editable?this:null;}
  }
  const brand=new Node(),header=new Node(),footer=new Node(),body=new Node(),document=new Node(),window=new Node();
+ window.location={hostname};
  document.body=body;document.createElement=()=>new Node();document.querySelector=s=>s.includes('brand-link')?brand:s==='.header-right'?header:s==='.closing-row'?footer:null;
  vm.runInNewContext(source,{document,window,Date:{now:()=>time},Math,setTimeout(fn,ms){const id=++next;timers.set(id,{fn,at:time+ms});return id;},clearTimeout:id=>timers.delete(id)});
  return{brand,header,footer,body,document,window,navigations,Node,advance(ms){time+=ms;for(const[id,t]of [...timers])if(t.at<=time){timers.delete(id);t.fn();}}};
@@ -41,4 +42,27 @@ test('short presses, scrolling gestures, cancelled input and backgrounding never
 test('existing fieldnotes gestures remain separate from dashboard access',()=>{
  const e=setup();for(let i=0;i<5;i++)e.brand.emit('click');assert.equal(e.header.children[0].hidden,false);assert.equal(e.navigations.length,0);
  const key=setup();key.document.emit('keydown',{altKey:true,shiftKey:true,code:'KeyE'});assert.equal(key.header.children[0].hidden,false);assert.equal(key.navigations.length,0);
+});
+test('Daily Planner appears after five taps, hides on Escape and opens independently',()=>{
+ for(const hostname of ['127.0.0.1','www.wyassine.com']){
+  const e=setup({hostname}),planner=e.header.children.at(-1);
+  assert.equal(planner.hidden,true);
+  for(let i=0;i<4;i++)e.brand.emit('click');
+  assert.equal(planner.hidden,true);
+  e.brand.emit('click');
+  assert.equal(planner.hidden,false);
+  planner.click();
+  assert.deepEqual(e.navigations,['http://127.0.0.1:8792/december-2026']);
+  e.document.emit('keydown',{key:'Escape'});
+  assert.equal(planner.hidden,true);
+  assert.equal(e.brand.focused,true);
+ }
+});
+test('planner shortcut ignores typing and goes directly to the planner without opening Desk',()=>{
+ const e=setup(),combo={altKey:true,shiftKey:true,code:'KeyL'},input=new e.Node();
+ input.editable=true;
+ for(const options of [{target:input},{repeat:true},{ctrlKey:true},{metaKey:true}])e.document.emit('keydown',{...combo,...options});
+ assert.equal(e.navigations.length,0);
+ assert.ok(e.document.emit('keydown',combo).defaultPrevented);
+ assert.deepEqual(e.navigations,['http://127.0.0.1:8792/december-2026']);
 });
