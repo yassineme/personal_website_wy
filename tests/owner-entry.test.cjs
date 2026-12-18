@@ -52,7 +52,7 @@ test('Daily Planner appears after five taps, hides on Escape and opens independe
   e.brand.emit('click');
   assert.equal(planner.hidden,false);
   planner.click();
-  assert.deepEqual(e.navigations,['http://127.0.0.1:8792/december-2026']);
+  assert.deepEqual(e.navigations,[hostname==='127.0.0.1'?'http://127.0.0.1:8792/december-2026':'/december-2026']);
   e.document.emit('keydown',{key:'Escape'});
   assert.equal(planner.hidden,true);
   assert.equal(e.brand.focused,true);
@@ -64,5 +64,5 @@ test('planner shortcut ignores typing and goes directly to the planner without o
  for(const options of [{target:input},{repeat:true},{ctrlKey:true},{metaKey:true}])e.document.emit('keydown',{...combo,...options});
  assert.equal(e.navigations.length,0);
  assert.ok(e.document.emit('keydown',combo).defaultPrevented);
- assert.deepEqual(e.navigations,['http://127.0.0.1:8792/december-2026']);
+ assert.deepEqual(e.navigations,['/december-2026']);
 });

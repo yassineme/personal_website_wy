@@ -35,7 +35,8 @@
   button.hidden = true;
   document.querySelector('.header-right')?.append(button);
   const planner = document.createElement('a');
-  planner.href = 'http://127.0.0.1:8792/december-2026';
+  const local = ['127.0.0.1', 'localhost'].includes(window.location?.hostname);
+  planner.href = local ? 'http://127.0.0.1:8792/december-2026' : '/december-2026';
   planner.rel = 'noreferrer';
   planner.className = 'mono planner-entry';
   planner.textContent = 'Daily Planner ↗';

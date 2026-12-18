@@ -24,3 +24,14 @@ test('public asset symlinks cannot publish a private file',async t=>{
 test('a hand-authored public folder is never deleted by the builder',async t=>{
  const root=await fixture(t);await put(root,'index.html');await put(root,'public/keep.txt','keep');await assert.rejects(buildPublic(root));assert.equal(await fs.readFile(path.join(root,'public/keep.txt'),'utf8'),'keep');
 });
+test('the unlisted December planner ships only its three UI files',async t=>{
+ const root=await fixture(t);
+ await put(root,'index.html');
+ for(const ext of ['html','css','js']) await put(root,'lib/december/ui/december-2026.'+ext);
+ await put(root,'lib/december/sheets.cjs');
+ await put(root,'lib/december/ui/private.json');
+ const result=await buildPublic(root);
+ assert.equal(result.files,4);
+ for(const ext of ['html','css','js']) assert.ok(await exists(result.output,'december-2026.'+ext));
+ assert.equal(await exists(result.output,'lib'),false);
+});

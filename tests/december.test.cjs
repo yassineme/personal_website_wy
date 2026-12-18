@@ -125,3 +125,32 @@ test('standalone planner needs no Desk cookie or PIN and serves no Desk resource
  assert.equal((await request(api,'POST',post)).status,200);
  assert.equal(saves,1);
 });
+
+test('hosted planner requires a valid device cookie and binds writes to that browser',async()=>{
+ const {issue,origin}=require('../lib/december/access.cjs');
+ const key='a'.repeat(64);
+ let reads=0,writes=0;
+ const handle=require('../api/december.js').createHandler({DECEMBER_SIGNING_KEY:key},{
+  async load(){reads++;return {items:[]};},async save(){writes++;return {version:'ok'};}
+ });
+ async function request(body,headers={}){
+  const res={headers:{},setHeader(k,v){this.headers[k]=v;},status(n){this.code=n;return this;},json(data){this.data=data;}};
+  await handle({method:body?'POST':'GET',body,headers:{host:new URL(origin).host,origin,'x-december-planner':'1','content-type':'application/json',...headers}},res);
+  return res;
+ }
+ assert.equal((await request()).code,401);
+ assert.equal((await request({invite:issue(key,'invite',Date.now()-1)})).code,401);
+ const invite=issue(key,'invite',Date.now()+60000);
+ assert.equal((await request(null,{cookie:'__Host-december='+invite})).code,401);
+ assert.equal(reads,0);
+ const setup=await request({invite});
+ assert.equal(setup.code,200);
+ const cookie=setup.headers['Set-Cookie'].split(';')[0];
+ const result=await request(null,{cookie});
+ assert.equal(result.code,200);
+ assert.equal((await request({},{cookie})).code,403);
+ const headers={cookie,'x-csrf-token':result.data.csrf};
+ assert.equal((await request({},{...headers,origin:'https://other.example'})).code,403);
+ assert.equal((await request({},headers)).code,200);
+ assert.equal(writes,1);
+});

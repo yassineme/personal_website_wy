@@ -31,13 +31,13 @@ async function buildPublic(root=path.resolve(__dirname,'..')) {
   }
   await fs.mkdir(temporary);
   let count=0;
-  async function copy(relative,required=false) {
+  async function copy(relative,required=false,outputName=relative) {
     const source=path.join(root,relative);let stat;
     const components=relative.split('/');
     for(let i=1;i<components.length;i++){const parent=await fs.lstat(path.join(root,...components.slice(0,i))).catch(error=>{if(error.code==='ENOENT'&&!required)return null;throw error;});if(!parent)return;if(parent.isSymbolicLink()||!parent.isDirectory())throw Error('Public tree must not contain symbolic links: '+relative);}
     try{stat=await fs.lstat(source);}catch(error){if(error.code==='ENOENT'&&!required)return;throw error;}
     if(stat.isSymbolicLink()||!stat.isFile())throw Error('Public asset must be a regular file: '+relative);
-    const destination=path.join(temporary,relative);
+    const destination=path.join(temporary,outputName);
     await fs.mkdir(path.dirname(destination),{recursive:true});await fs.copyFile(source,destination);count++;
   }
   async function walk(relative,accept) {
@@ -53,6 +53,11 @@ async function buildPublic(root=path.resolve(__dirname,'..')) {
   }
   try {
     for(const name of ROOT_FILES)await copy(name,name==='index.html');
+    // Only the planner shell is public. Sheet access stays in the server function.
+    for(const ext of ['html','css','js']){
+      const file='december-2026.'+ext;
+      await copy('lib/december/ui/'+file,root===path.resolve(__dirname,'..'),file);
+    }
     for(const name of DATA_FILES)await copy('data/'+name);
     await walk('assets',name=>ASSET_EXTENSIONS.has(path.extname(name).toLowerCase()) || name==='assets/cv-locked-preview.html' || ['assets/vendor/lenis-1.1.18.min.js','assets/vendor/lenis.LICENSE','assets/vendor/d3.v7.min.js','assets/vendor/topojson-client.min.js','assets/vendor/d3.LICENSE','assets/vendor/topojson-client.LICENSE','assets/map-data/world-atlas.LICENSE'].includes(name) || name.startsWith('assets/fonts/LICENSE-')&&name.endsWith('.txt'));
     await walk('blog',name=>['.html','.xml'].includes(path.extname(name).toLowerCase()));
